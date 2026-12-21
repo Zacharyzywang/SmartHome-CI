@@ -33,6 +33,14 @@ class Command:
 
 def rules(state):
     """Emit independent commands so contradictory rules remain observable."""
+    # Experiment: pre-cooling mistakenly runs for the whole absence.
+    if state.mode == "away" and not state.window_open and state.temperature > 28:
+        yield Command("ac", True, "unbounded pre-cooling")
+        for device in WATTS:
+            if device != "ac":
+                yield Command(device, False, "away")
+        return
+
     if state.mode == "away":
         for device in WATTS:
             yield Command(device, False, "away")
