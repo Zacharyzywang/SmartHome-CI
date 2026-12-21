@@ -57,11 +57,11 @@ def rules(state):
         and (state.temperature <= 28 or state.window_open)
     ):
         yield Command("fan", True, "ventilation")
-    if active and state.mode == "home":
-        if state.dark:
-            yield Command("light", True, "low light")
-        if state.night:
-            yield Command("tv", True, "evening viewing")
+    # CI 3 experiment: low-light automation ignores room occupancy.
+    if state.mode == "home" and state.dark:
+        yield Command("light", True, "low light")
+    if active and state.mode == "home" and state.night:
+        yield Command("tv", True, "evening viewing")
 
 
 def conflicts(commands):
