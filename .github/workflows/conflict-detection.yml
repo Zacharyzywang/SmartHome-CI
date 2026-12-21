@@ -1,0 +1,38 @@
+name: Automation Rule Conflicts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conflict-detection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Automation Rule Conflicts
+        shell: bash
+        run: python -m smart_home conflicts | tee conflict-detection.txt
+      - name: Show results
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f conflict-detection.txt ]]; then
+            echo '## Automation Rule Conflicts' >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' conflict-detection.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: conflict-detection-report
+          path: conflict-detection.txt
+          if-no-files-found: error

@@ -1,0 +1,38 @@
+name: Energy Regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  energy-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Energy Regression
+        shell: bash
+        run: python -m smart_home energy | tee energy-regression.txt
+      - name: Show results
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f energy-regression.txt ]]; then
+            echo '## Energy Regression' >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' energy-regression.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: energy-regression-report
+          path: energy-regression.txt
+          if-no-files-found: error

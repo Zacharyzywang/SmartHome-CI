@@ -1,0 +1,8 @@
+[
+  {"start":"00:00","temperature":26,"occupied":true, "window_open":false,"dark":true, "night":true, "mode":"sleep"},
+  {"start":"07:00","temperature":24,"occupied":true, "window_open":true, "dark":false,"night":false,"mode":"home"},
+  {"start":"09:00","temperature":30,"occupied":false,"window_open":false,"dark":false,"night":false,"mode":"away"},
+  {"start":"18:00","temperature":30,"occupied":true, "window_open":false,"dark":true, "night":true, "mode":"home"},
+  {"start":"21:00","temperature":28,"occupied":true, "window_open":false,"dark":true, "night":true, "mode":"home"},
+  {"start":"23:00","temperature":26,"occupied":true, "window_open":false,"dark":true, "night":true, "mode":"sleep"}
+]
